@@ -1,4 +1,10 @@
-const { calculator, capitalize, reverseString } = require("./script");
+const {
+  analyzeArray,
+  caesarCipher,
+  calculator,
+  capitalize,
+  reverseString,
+} = require("./script");
 
 // Capitalize
 test("Capitalizes an empty string", () => {
@@ -41,4 +47,34 @@ test("Calculates Division", () => {
 
 test("Calculates Multiplication", () => {
   expect(calculator(1, 2).multiply()).toBe(2);
+});
+
+// Caesar Cipher
+test("Caesar cipher wraps from z to a", () => {
+  expect(caesarCipher("xyz", 3)).toBe("abc");
+});
+
+test("Caesar cipher preserves case", () => {
+  expect(caesarCipher("HeLLo", 3)).toBe("KhOOr");
+});
+
+test("Caesar cipher preserves punctuation", () => {
+  expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});
+
+// Analyhze Array
+test("Analyze Array Average", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6]).average()).toBe(4);
+});
+
+test("Analyze Array Min", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6]).min()).toBe(1);
+});
+
+test("Analyze Array Max", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6]).max()).toBe(8);
+});
+
+test("Analyze Array Length", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6]).length()).toBe(6);
 });
